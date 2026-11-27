@@ -108,6 +108,19 @@ function broadcastSync() {
   }
 }
 
+function ensureOnline() {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    throw new Error('Offline: queue-changing operations are disabled until reconnected.');
+  }
+}
+
+function makeTokenId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `tk-${crypto.randomUUID()}`;
+  }
+  return `tk-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
 export const useQueueStore = create<QueueState>()(
   subscribeWithSelector(
     persist(
@@ -148,6 +161,7 @@ export const useQueueStore = create<QueueState>()(
         },
 
         bookToken: ({ branchId, serviceId, customerId, bookingType, notes }) => {
+          ensureOnline();
           const { tokens } = get();
           const today = new Date().toISOString().slice(0, 10);
 
@@ -176,7 +190,7 @@ export const useQueueStore = create<QueueState>()(
           const avgTime = service?.avg_service_time_minutes ?? 10;
 
           const newToken: Token = {
-            id: `tk-${Date.now()}`,
+            id: makeTokenId(),
             token_number: tokenNumber,
             branch_id: branchId,
             service_id: serviceId,
@@ -202,9 +216,16 @@ export const useQueueStore = create<QueueState>()(
         },
 
         callNext: (counterId) => {
+          ensureOnline();
           const { tokens, counters } = get();
           const counter = counters.find((c) => c.id === counterId);
-          if (!counter) return null;
+          if (!counter || counter.status !== 'open') return null;
+          const alreadyActive = tokens.some(
+            (t) =>
+              t.counter_id === counterId &&
+              (t.status === 'called' || t.status === 'serving')
+          );
+          if (alreadyActive) return null;
 
           const nextToken = tokens
             .filter(
@@ -244,6 +265,7 @@ export const useQueueStore = create<QueueState>()(
         },
 
         recallToken: (tokenId) => {
+          ensureOnline();
           const { tokens } = get();
           const token = tokens.find((t) => t.id === tokenId);
           if (!token || !['skipped', 'no_show', 'called'].includes(token.status))
@@ -257,12 +279,20 @@ export const useQueueStore = create<QueueState>()(
           };
           set((state) => ({
             tokens: state.tokens.map((t) => (t.id === tokenId ? updated : t)),
+            counters: token.counter_id
+              ? state.counters.map((c) =>
+                  c.id === token.counter_id
+                    ? { ...c, current_token_id: tokenId }
+                    : c
+                )
+              : state.counters,
           }));
           broadcastSync();
           return updated;
         },
 
         skipToken: (tokenId) => {
+          ensureOnline();
           const { tokens } = get();
           const token = tokens.find((t) => t.id === tokenId);
           if (!token || !isValidTransition(token.status, 'skipped')) return null;
@@ -284,6 +314,7 @@ export const useQueueStore = create<QueueState>()(
         },
 
         startServing: (tokenId) => {
+          ensureOnline();
           const { tokens } = get();
           const token = tokens.find((t) => t.id === tokenId);
           if (!token || !isValidTransition(token.status, 'serving')) return null;
@@ -302,6 +333,7 @@ export const useQueueStore = create<QueueState>()(
         },
 
         completeService: (tokenId) => {
+          ensureOnline();
           const { tokens } = get();
           const token = tokens.find((t) => t.id === tokenId);
           if (!token || !['called', 'serving'].includes(token.status))
@@ -329,6 +361,7 @@ export const useQueueStore = create<QueueState>()(
         },
 
         cancelToken: (tokenId) => {
+          ensureOnline();
           const { tokens } = get();
           const token = tokens.find((t) => t.id === tokenId);
           if (!token || ['completed', 'cancelled'].includes(token.status))
