@@ -3,10 +3,18 @@
   "short_name": "MediTurn",
   "description": "Your Time. Your Turn Is. Intelligent Queue Management Platform.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#f5faff",
   "theme_color": "#003a98",
   "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
     {
       "src": "/favicon.ico",
       "sizes": "48x48",

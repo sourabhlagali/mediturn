@@ -3,10 +3,13 @@
 import Link from 'next/link';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { useQueueStore } from '@/lib/store/queue-store';
+import { useI18nStore, TRANSLATIONS } from '@/lib/store/i18n-store';
 import { DEMO_ORGS } from '@/lib/demo-data';
 
 export default function HomePage() {
   const tokens = useQueueStore((s) => s.tokens);
+  const lang = useI18nStore((s) => s.lang);
+  const t = TRANSLATIONS[lang];
   const waitingCount = tokens.filter((t) => t.status === 'waiting').length;
   const servingToken = tokens.find(
     (t) => t.branch_id === 'branch-hosp-opd' && t.status === 'serving'
@@ -60,14 +63,12 @@ export default function HomePage() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-on-surface leading-[1.1]">
-              Your Time.{' '}
-              <span className="text-primary">Your Turn Is.</span>
+              {t.heroTitle}{' '}
+              <span className="text-primary">{t.heroHighlight}</span>
             </h1>
 
             <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
-              Skip crowded waiting rooms. Book a verified digital queue token
-              for hospitals, banks, government offices, and temples—and track
-              your turn in real time from any device.
+              {t.heroDesc}
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -75,7 +76,7 @@ export default function HomePage() {
                 href="/book-token"
                 className="px-6 py-3.5 rounded-xl bg-primary text-on-primary font-semibold text-sm shadow-md hover:bg-primary-container transition-all flex items-center gap-2"
               >
-                <span>Get Your Token</span>
+                <span>{t.getToken}</span>
                 <span className="material-symbols-outlined text-[18px]">
                   arrow_forward
                 </span>
@@ -87,7 +88,7 @@ export default function HomePage() {
                 <span className="material-symbols-outlined text-[18px]">
                   domain
                 </span>
-                <span>Explore Organizations</span>
+                <span>{t.exploreOrgs}</span>
               </Link>
               <Link
                 href="/staff/workspace"
@@ -96,7 +97,7 @@ export default function HomePage() {
                 <span className="material-symbols-outlined text-[18px] text-secondary">
                   desktop_windows
                 </span>
-                <span>Staff Terminal</span>
+                <span>{t.staffTerminal}</span>
               </Link>
             </div>
 

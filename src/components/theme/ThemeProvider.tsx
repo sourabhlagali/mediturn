@@ -5,9 +5,15 @@ import { useEffect } from 'react';
 import { useQueueStore } from '@/lib/store/queue-store';
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  // Cross-tab synchronization for Local Demo Mode
   useEffect(() => {
     if (typeof window === 'undefined') return;
+
+    // Register PWA Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    // Cross-tab synchronization for Local Demo Mode
     const handleStorage = (e: StorageEvent) => {
       if (e.key === 'mediturn-queue-demo') {
         useQueueStore.persist.rehydrate();
