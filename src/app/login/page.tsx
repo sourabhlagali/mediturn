@@ -24,7 +24,7 @@ export default function LoginPage() {
       case 'org_admin':
         return '/admin/dashboard';
       case 'super_admin':
-        return '/admin/dashboard';
+        return '/super-admin/dashboard';
       default:
         return '/dashboard';
     }

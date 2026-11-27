@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { RoleGuard } from '@/components/auth/RoleGuard';
 import { Icon } from '@/components/ui/Icon';
 import { useQueueStore } from '@/lib/store/queue-store';
 import { DEMO_BRANCHES, DEMO_SERVICES } from '@/lib/demo-data';
 
-export default function StaffWorkspacePage() {
+function StaffWorkspaceContent() {
   const {
     tokens,
     counters,
@@ -370,5 +371,16 @@ export default function StaffWorkspacePage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function StaffWorkspacePage() {
+  return (
+    <RoleGuard
+      allowedRoles={['staff', 'org_admin', 'super_admin']}
+      portalName="Staff Calling Terminal"
+    >
+      <StaffWorkspaceContent />
+    </RoleGuard>
   );
 }

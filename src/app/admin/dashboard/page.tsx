@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { RoleGuard } from '@/components/auth/RoleGuard';
 import { useQueueStore } from '@/lib/store/queue-store';
 import {
   DEMO_ORGS,
@@ -9,7 +10,7 @@ import {
   DEMO_SERVICES,
 } from '@/lib/demo-data';
 
-export default function OrgAdminDashboardPage() {
+function OrgAdminDashboardContent() {
   const { tokens, counters, toggleCounterStatus } = useQueueStore();
 
   const totalWaiting = tokens.filter((t) => t.status === 'waiting').length;
@@ -152,5 +153,16 @@ export default function OrgAdminDashboardPage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function OrgAdminDashboardPage() {
+  return (
+    <RoleGuard
+      allowedRoles={['org_admin', 'super_admin']}
+      portalName="Organization Admin Dashboard"
+    >
+      <OrgAdminDashboardContent />
+    </RoleGuard>
   );
 }

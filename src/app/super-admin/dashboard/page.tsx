@@ -3,11 +3,12 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { RoleGuard } from '@/components/auth/RoleGuard';
 import { DEMO_ORGS, DEMO_ACCOUNTS } from '@/lib/demo-data';
 import { useQueueStore } from '@/lib/store/queue-store';
 import { useAuthStore } from '@/lib/store/auth-store';
 
-export default function SuperAdminDashboardPage() {
+function SuperAdminDashboardContent() {
   const user = useAuthStore((s) => s.user);
   const tokens = useQueueStore((s) => s.tokens);
   const [orgStatuses, setOrgStatuses] = useState<Record<string, string>>(() =>
@@ -129,5 +130,16 @@ export default function SuperAdminDashboardPage() {
         </section>
       </main>
     </div>
+  );
+}
+
+export default function SuperAdminDashboardPage() {
+  return (
+    <RoleGuard
+      allowedRoles={['super_admin']}
+      portalName="Platform Super-Admin Console"
+    >
+      <SuperAdminDashboardContent />
+    </RoleGuard>
   );
 }
