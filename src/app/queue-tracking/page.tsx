@@ -160,7 +160,13 @@ export default function QueueTrackingPage() {
                     </Link>
                     <button
                       type="button"
-                      onClick={() => cancelToken(token.id)}
+                      onClick={() => {
+                        try {
+                          cancelToken(token.id);
+                        } catch {
+                          // Offline guard handled by AppHeader offline banner
+                        }
+                      }}
                       className="px-4 py-2 rounded-xl bg-error-container text-on-error-container text-xs font-semibold cursor-pointer"
                     >
                       Cancel Token

@@ -152,7 +152,13 @@ function TokenPassContent() {
             {!['completed', 'cancelled'].includes(token.status) && (
               <button
                 type="button"
-                onClick={() => cancelToken(token.id)}
+                onClick={() => {
+                  try {
+                    cancelToken(token.id);
+                  } catch {
+                    // Offline guard handled by AppHeader offline banner
+                  }
+                }}
                 className="flex-1 py-3 rounded-xl bg-error-container text-on-error-container text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
               >
                 Cancel Token

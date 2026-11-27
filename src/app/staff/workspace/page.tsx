@@ -60,29 +60,41 @@ export default function StaffWorkspacePage() {
     setTimeout(() => setBannerMsg(null), 3500);
   };
 
+  const runSafe = (fn: () => void) => {
+    try {
+      fn();
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'Action failed.');
+    }
+  };
+
   const handleCallNext = () => {
     if (activeToken) {
       notify(`Finish or skip #${activeToken.token_number} before calling next.`);
       return;
     }
-    const called = callNext(counter.id);
-    if (called) {
-      notify(`Called Token #${called.token_number} to ${counter.name}`);
-    } else {
-      notify('No waiting tokens for this counter.');
-    }
+    runSafe(() => {
+      const called = callNext(counter.id);
+      if (called) {
+        notify(`Called Token #${called.token_number} to ${counter.name}`);
+      } else {
+        notify('No waiting tokens for this counter (or counter paused).');
+      }
+    });
   };
 
   const handleWalkIn = () => {
     const firstServiceId = counter.service_ids[0];
     if (!firstServiceId) return;
-    const tk = bookToken({
-      branchId: counter.branch_id,
-      serviceId: firstServiceId,
-      customerId: `walkin-${Date.now()}`,
-      bookingType: 'walkin',
+    runSafe(() => {
+      const tk = bookToken({
+        branchId: counter.branch_id,
+        serviceId: firstServiceId,
+        customerId: `walkin-${Date.now()}`,
+        bookingType: 'walkin',
+      });
+      notify(`Issued Walk-in Token #${tk.token_number}`);
     });
-    notify(`Issued Walk-in Token #${tk.token_number}`);
   };
 
   return (
@@ -222,10 +234,12 @@ export default function StaffWorkspacePage() {
               {activeToken && activeToken.status === 'called' && (
                 <button
                   type="button"
-                  onClick={() => {
-                    startServing(activeToken.id);
-                    notify(`Now serving #${activeToken.token_number}`);
-                  }}
+                  onClick={() =>
+                    runSafe(() => {
+                      startServing(activeToken.id);
+                      notify(`Now serving #${activeToken.token_number}`);
+                    })
+                  }
                   className="py-3 rounded-xl bg-secondary text-on-secondary font-bold text-xs cursor-pointer"
                 >
                   Start Serving
@@ -236,30 +250,36 @@ export default function StaffWorkspacePage() {
                 <>
                   <button
                     type="button"
-                    onClick={() => {
-                      recallToken(activeToken.id);
-                      notify(`Recalled #${activeToken.token_number}`);
-                    }}
+                    onClick={() =>
+                      runSafe(() => {
+                        recallToken(activeToken.id);
+                        notify(`Recalled #${activeToken.token_number}`);
+                      })
+                    }
                     className="py-3 rounded-xl bg-surface-container text-primary font-bold text-xs cursor-pointer"
                   >
                     Recall Token
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      skipToken(activeToken.id);
-                      notify(`Skipped #${activeToken.token_number}`);
-                    }}
+                    onClick={() =>
+                      runSafe(() => {
+                        skipToken(activeToken.id);
+                        notify(`Skipped #${activeToken.token_number}`);
+                      })
+                    }
                     className="py-3 rounded-xl bg-error-container text-on-error-container font-bold text-xs cursor-pointer"
                   >
                     Skip Token
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      completeService(activeToken.id);
-                      notify(`Completed #${activeToken.token_number}`);
-                    }}
+                    onClick={() =>
+                      runSafe(() => {
+                        completeService(activeToken.id);
+                        notify(`Completed #${activeToken.token_number}`);
+                      })
+                    }
                     className="col-span-2 py-3 rounded-xl bg-tertiary text-on-tertiary font-bold text-xs cursor-pointer"
                   >
                     Complete Service ✓
@@ -332,10 +352,12 @@ export default function StaffWorkspacePage() {
                     <span className="font-bold">#{tk.token_number}</span>
                     <button
                       type="button"
-                      onClick={() => {
-                        recallToken(tk.id);
-                        notify(`Recalled skipped token #${tk.token_number}`);
-                      }}
+                      onClick={() =>
+                        runSafe(() => {
+                          recallToken(tk.id);
+                          notify(`Recalled skipped token #${tk.token_number}`);
+                        })
+                      }
                       className="px-3 py-1 rounded-lg bg-primary text-on-primary font-semibold cursor-pointer"
                     >
                       Recall
