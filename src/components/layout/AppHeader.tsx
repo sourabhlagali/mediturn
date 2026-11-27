@@ -7,6 +7,7 @@ import { useAuthStore } from '@/lib/store/auth-store';
 import { useI18nStore, TRANSLATIONS } from '@/lib/store/i18n-store';
 import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 import { LanguageSwitcher } from '@/components/theme/LanguageSwitcher';
+import { Icon } from '@/components/ui/Icon';
 
 function subscribeOnline(cb: () => void) {
   window.addEventListener('online', cb);
@@ -47,7 +48,7 @@ export function AppHeader() {
     <header className="sticky top-0 z-50 w-full bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/40">
       {!isOnline && (
         <div className="bg-error text-on-error text-xs font-semibold px-4 py-1.5 text-center flex items-center justify-center gap-2">
-          <span className="material-symbols-outlined text-[16px]">wifi_off</span>
+          <Icon name="wifi_off" className="w-4 h-4" />
           <span>{t.offlineBanner}</span>
         </div>
       )}
@@ -65,9 +66,7 @@ export function AppHeader() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
         <Link href="/" className="flex items-center gap-2.5 shrink-0">
           <div className="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm">
-            <span className="material-symbols-outlined text-[22px]">
-              medical_services
-            </span>
+            <Icon name="medical_services" className="w-5 h-5" />
           </div>
           <div className="flex flex-col leading-none">
             <span className="font-bold text-lg tracking-tight text-primary">
@@ -95,9 +94,7 @@ export function AppHeader() {
                     : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface'
                 }`}
               >
-                <span className="material-symbols-outlined text-[18px]">
-                  {link.icon}
-                </span>
+                <Icon name={link.icon} className="w-4 h-4" />
                 <span>{link.label}</span>
               </Link>
             );
@@ -121,9 +118,7 @@ export function AppHeader() {
                 }
                 className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-surface-container text-xs font-semibold text-on-surface"
               >
-                <span className="material-symbols-outlined text-[16px] text-primary">
-                  account_circle
-                </span>
+                <Icon name="account_circle" className="w-4 h-4 text-primary" />
                 <span className="max-w-28 truncate">{user.full_name}</span>
               </Link>
               <button
@@ -162,9 +157,7 @@ export function AppHeader() {
                   : 'bg-surface-container-low text-on-surface-variant'
               }`}
             >
-              <span className="material-symbols-outlined text-[15px]">
-                {link.icon}
-              </span>
+              <Icon name={link.icon} className="w-3.5 h-3.5" />
               <span>{link.label}</span>
             </Link>
           );

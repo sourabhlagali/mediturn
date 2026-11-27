@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { Icon } from '@/components/ui/Icon';
 import { useQueueStore } from '@/lib/store/queue-store';
 import { DEMO_BRANCHES, DEMO_SERVICES } from '@/lib/demo-data';
 
@@ -92,9 +93,7 @@ export default function StaffWorkspacePage() {
         {bannerMsg && (
           <div className="p-3.5 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center justify-between shadow-md">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[18px]">
-                volume_up
-              </span>
+              <Icon name="volume_up" className="w-4.5 h-4.5" />
               <span>{bannerMsg}</span>
             </div>
             <span className="opacity-80">{counter?.name}</span>
@@ -201,9 +200,7 @@ export default function StaffWorkspacePage() {
               </div>
             ) : (
               <div className="p-8 rounded-2xl bg-surface-container-low text-center flex flex-col items-center gap-2">
-                <span className="material-symbols-outlined text-4xl text-outline">
-                  person_search
-                </span>
+                <Icon name="person_search" className="w-10 h-10 text-outline" />
                 <div className="font-bold text-sm">Counter Idle</div>
                 <div className="text-xs text-on-surface-variant">
                   Click &ldquo;Call Next&rdquo; to call the next waiting token.
@@ -218,9 +215,7 @@ export default function StaffWorkspacePage() {
                 onClick={handleCallNext}
                 className="col-span-2 py-3.5 rounded-xl bg-primary text-on-primary font-bold text-sm hover:bg-primary-container transition-colors cursor-pointer flex items-center justify-center gap-2"
               >
-                <span className="material-symbols-outlined text-[20px]">
-                  campaign
-                </span>
+                <Icon name="campaign" className="w-4.5 h-4.5" />
                 <span>Call Next ({waitingQueue.length} waiting)</span>
               </button>
 

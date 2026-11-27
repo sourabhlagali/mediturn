@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { QRCodeSVG } from 'qrcode.react';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { Icon } from '@/components/ui/Icon';
 import { useQueueStore } from '@/lib/store/queue-store';
 import { DEMO_BRANCHES, DEMO_ORGS, DEMO_SERVICES } from '@/lib/demo-data';
 
@@ -18,9 +19,7 @@ function TokenPassContent() {
       <div className="min-h-screen flex flex-col bg-surface text-on-surface">
         <AppHeader />
         <main className="flex-1 flex flex-col items-center justify-center p-6 text-center gap-3">
-          <span className="material-symbols-outlined text-5xl text-outline">
-            confirmation_number
-          </span>
+          <Icon name="confirmation_number" className="w-10 h-10 text-outline" />
           <h1 className="text-xl font-bold">Token Not Found</h1>
           <p className="text-sm text-on-surface-variant">
             This token may have expired or been cleared in demo mode.
@@ -68,9 +67,7 @@ function TokenPassContent() {
       <main className="flex-1 max-w-lg w-full mx-auto px-4 py-8 flex flex-col gap-5">
         {isCalled && (
           <div className="p-4 rounded-2xl bg-tertiary text-on-tertiary shadow-md flex items-center gap-3">
-            <span className="material-symbols-outlined text-3xl animate-bounce">
-              notifications_active
-            </span>
+            <Icon name="notifications_active" className="w-8 h-8 animate-bounce" />
             <div>
               <div className="font-bold text-sm uppercase tracking-wide">
                 It&apos;s Your Turn!

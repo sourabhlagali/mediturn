@@ -3,6 +3,7 @@
 import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { Icon } from '@/components/ui/Icon';
 import {
   DEMO_ORGS,
   getBranchesForOrg,
@@ -93,7 +94,7 @@ function BookTokenContent() {
       >
         {error && (
           <div className="p-3.5 rounded-xl bg-error-container text-on-error-container text-xs font-semibold flex items-center gap-2">
-            <span className="material-symbols-outlined text-[18px]">error</span>
+            <Icon name="error" className="w-4.5 h-4.5" />
             <span>{error}</span>
           </div>
         )}
@@ -211,9 +212,7 @@ function BookTokenContent() {
           type="submit"
           className="w-full py-3.5 rounded-xl bg-primary text-on-primary font-bold text-sm hover:bg-primary-container transition-colors shadow-md cursor-pointer flex items-center justify-center gap-2"
         >
-          <span className="material-symbols-outlined text-[20px]">
-            confirmation_number
-          </span>
+          <Icon name="confirmation_number" className="w-4.5 h-4.5" />
           <span>Confirm & Generate Digital Token</span>
         </button>
       </form>

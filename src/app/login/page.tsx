@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { Icon } from '@/components/ui/Icon';
 import { useAuthStore } from '@/lib/store/auth-store';
 import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '@/lib/demo-data';
 import type { UserRole } from '@/types/queue';
@@ -60,9 +61,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md flex flex-col gap-5">
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-primary text-[11px] font-semibold mb-2">
-              <span className="material-symbols-outlined text-[14px]">
-                verified_user
-              </span>
+              <Icon name="verified_user" className="w-4 h-4" />
               <span>MediTurn Universal Gateway</span>
             </div>
             <h1 className="text-2xl font-bold text-on-surface tracking-tight">
@@ -89,9 +88,7 @@ export default function LoginPage() {
                   : 'text-on-surface-variant'
               }`}
             >
-              <span className="material-symbols-outlined text-[16px]">
-                personal_injury
-              </span>
+              <Icon name="personal_injury" className="w-4 h-4" />
               <span>Citizen / Patient</span>
             </button>
             <button
@@ -107,9 +104,7 @@ export default function LoginPage() {
                   : 'text-on-surface-variant'
               }`}
             >
-              <span className="material-symbols-outlined text-[16px]">
-                stethoscope
-              </span>
+              <Icon name="stethoscope" className="w-4 h-4" />
               <span>Staff & Admin</span>
             </button>
           </div>
@@ -121,9 +116,7 @@ export default function LoginPage() {
           >
             {error && (
               <div className="p-3 rounded-xl bg-error-container text-on-error-container text-xs font-semibold flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px]">
-                  error
-                </span>
+                <Icon name="error" className="w-4 h-4" />
                 <span>{error}</span>
               </div>
             )}
@@ -168,9 +161,7 @@ export default function LoginPage() {
                   aria-label="Toggle password visibility"
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[18px]">
-                    {showPassword ? 'visibility_off' : 'visibility'}
-                  </span>
+                  <Icon name={showPassword ? 'visibility_off' : 'visibility'} className="w-4.5 h-4.5" />
                 </button>
               </div>
             </div>

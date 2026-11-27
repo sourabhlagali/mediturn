@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { Icon } from '@/components/ui/Icon';
 import { useQueueStore } from '@/lib/store/queue-store';
 import { useI18nStore, TRANSLATIONS } from '@/lib/store/i18n-store';
 import { DEMO_ORGS } from '@/lib/demo-data';
@@ -77,26 +78,20 @@ export default function HomePage() {
                 className="px-6 py-3.5 rounded-xl bg-primary text-on-primary font-semibold text-sm shadow-md hover:bg-primary-container transition-all flex items-center gap-2"
               >
                 <span>{t.getToken}</span>
-                <span className="material-symbols-outlined text-[18px]">
-                  arrow_forward
-                </span>
+                <Icon name="arrow_forward" className="w-4.5 h-4.5" />
               </Link>
               <Link
                 href="/explore"
                 className="px-6 py-3.5 rounded-xl bg-surface-container-low text-primary font-semibold text-sm hover:bg-surface-container transition-all flex items-center gap-2 border border-outline-variant/50"
               >
-                <span className="material-symbols-outlined text-[18px]">
-                  domain
-                </span>
+                <Icon name="domain" className="w-4.5 h-4.5" />
                 <span>{t.exploreOrgs}</span>
               </Link>
               <Link
                 href="/staff/workspace"
                 className="px-5 py-3.5 rounded-xl bg-surface-container-lowest text-on-surface font-semibold text-sm hover:bg-surface-container transition-all flex items-center gap-2 border border-outline-variant/50"
               >
-                <span className="material-symbols-outlined text-[18px] text-secondary">
-                  desktop_windows
-                </span>
+                <Icon name="desktop_windows" className="w-4.5 h-4.5 text-secondary" />
                 <span>{t.staffTerminal}</span>
               </Link>
             </div>
@@ -104,21 +99,15 @@ export default function HomePage() {
             {/* Trust Badges */}
             <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-on-surface-variant text-xs font-semibold">
               <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[18px] text-tertiary">
-                  verified_user
-                </span>
+                <Icon name="verified_user" className="w-4.5 h-4.5 text-tertiary" />
                 <span>Zero-PII Token Architecture</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[18px] text-secondary">
-                  devices
-                </span>
+                <Icon name="devices" className="w-4.5 h-4.5 text-secondary" />
                 <span>Desktop & Mobile PWA</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[18px] text-primary">
-                  sync
-                </span>
+                <Icon name="sync" className="w-4.5 h-4.5 text-primary" />
                 <span>Live Cross-Tab Queue Sync</span>
               </div>
             </div>
@@ -131,9 +120,7 @@ export default function HomePage() {
               <div className="relative bg-surface-container-lowest p-6 rounded-2xl shadow-xl border border-outline-variant/40 flex flex-col gap-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-primary text-[22px]">
-                      confirmation_number
-                    </span>
+                    <Icon name="confirmation_number" className="w-5 h-5 text-primary" />
                     <span className="text-xs font-bold uppercase tracking-wider text-primary">
                       MediTurn Live Pass
                     </span>
@@ -215,9 +202,7 @@ export default function HomePage() {
               >
                 <div className="flex items-center justify-between">
                   <div className="w-11 h-11 rounded-xl bg-surface-container text-primary flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[24px]">
-                      {ind.icon}
-                    </span>
+                    <Icon name={ind.icon} className="w-5 h-5" />
                   </div>
                   <span className="px-2.5 py-0.5 rounded-full bg-surface-container-low text-secondary text-[11px] font-semibold">
                     {ind.badge}

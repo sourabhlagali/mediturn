@@ -2,6 +2,7 @@
 
 import { useTheme } from 'next-themes';
 import { useSyncExternalStore } from 'react';
+import { Icon } from '@/components/ui/Icon';
 
 const emptySubscribe = () => () => {};
 
@@ -50,9 +51,7 @@ export function ThemeSwitcher() {
                 : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
-            <span className="material-symbols-outlined text-[16px]">
-              {opt.icon}
-            </span>
+            <Icon name={opt.icon} className="w-4 h-4" />
             <span className="hidden sm:inline">{opt.label}</span>
           </button>
         );

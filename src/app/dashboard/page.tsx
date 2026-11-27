@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { Icon } from '@/components/ui/Icon';
 import { useAuthStore } from '@/lib/store/auth-store';
 import { useQueueStore } from '@/lib/store/queue-store';
 
@@ -44,9 +45,7 @@ export default function CustomerDashboardPage() {
             href="/explore"
             className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/50 transition-all"
           >
-            <span className="material-symbols-outlined text-primary text-2xl">
-              domain
-            </span>
+            <Icon name="domain" className="w-6 h-6 text-primary" />
             <h2 className="font-bold text-sm mt-2">Explore Organizations</h2>
             <p className="text-xs text-on-surface-variant mt-1">
               Hospitals, banks, government & temples
@@ -56,9 +55,7 @@ export default function CustomerDashboardPage() {
             href="/queue-tracking"
             className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/50 transition-all"
           >
-            <span className="material-symbols-outlined text-secondary text-2xl">
-              sensors
-            </span>
+            <Icon name="sensors" className="w-6 h-6 text-secondary" />
             <h2 className="font-bold text-sm mt-2">Live Queue Tracking</h2>
             <p className="text-xs text-on-surface-variant mt-1">
               Watch your turn & counter assignment
@@ -68,9 +65,7 @@ export default function CustomerDashboardPage() {
             href="/staff/workspace"
             className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/50 transition-all"
           >
-            <span className="material-symbols-outlined text-tertiary text-2xl">
-              desktop_windows
-            </span>
+            <Icon name="desktop_windows" className="w-6 h-6 text-tertiary" />
             <h2 className="font-bold text-sm mt-2">Staff Terminal</h2>
             <p className="text-xs text-on-surface-variant mt-1">
               Test calling tokens from staff view

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { Icon } from '@/components/ui/Icon';
 import { useQueueStore } from '@/lib/store/queue-store';
 import { useAuthStore } from '@/lib/store/auth-store';
 import { DEMO_BRANCHES, DEMO_ORGS, DEMO_SERVICES } from '@/lib/demo-data';
@@ -45,9 +46,7 @@ export default function QueueTrackingPage() {
         {/* Active Tokens */}
         {activeTokens.length === 0 ? (
           <div className="bg-surface-container-lowest rounded-2xl p-10 text-center border border-outline-variant/40 flex flex-col items-center gap-3">
-            <span className="material-symbols-outlined text-4xl text-outline">
-              hourglass_empty
-            </span>
+            <Icon name="hourglass_empty" className="w-10 h-10 text-outline" />
             <h2 className="font-bold text-base">No Active Queue Tokens</h2>
             <p className="text-xs text-on-surface-variant max-w-sm">
               You don&apos;t have any active tokens right now. Book one to see

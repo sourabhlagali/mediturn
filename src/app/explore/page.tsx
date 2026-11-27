@@ -4,6 +4,7 @@ import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { Icon } from '@/components/ui/Icon';
 import { DEMO_ORGS, getBranchesForOrg, getServicesForBranch } from '@/lib/demo-data';
 import { useQueueStore } from '@/lib/store/queue-store';
 import type { OrgType } from '@/types/queue';
@@ -45,9 +46,7 @@ function ExploreContent() {
           </p>
         </div>
         <div className="relative w-full sm:w-72">
-          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">
-            search
-          </span>
+          <Icon name="search" className="w-4.5 h-4.5 absolute left-3 top-1/2 -translate-y-1/2 text-outline" />
           <input
             type="text"
             value={query}
@@ -73,9 +72,7 @@ function ExploreContent() {
                   : 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container border border-outline-variant/40'
               }`}
             >
-              <span className="material-symbols-outlined text-[16px]">
-                {f.icon}
-              </span>
+              <Icon name={f.icon} className="w-4 h-4" />
               <span>{f.label}</span>
             </button>
           );
@@ -85,9 +82,7 @@ function ExploreContent() {
       {/* Organization Cards */}
       {filteredOrgs.length === 0 ? (
         <div className="bg-surface-container-lowest rounded-2xl p-10 text-center border border-outline-variant/40">
-          <span className="material-symbols-outlined text-4xl text-outline mb-2">
-            domain_disabled
-          </span>
+          <Icon name="domain_disabled" className="w-10 h-10 text-outline mb-2" />
           <p className="font-semibold text-on-surface">
             No sample organizations match this filter yet.
           </p>

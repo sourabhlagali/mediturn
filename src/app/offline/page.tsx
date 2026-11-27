@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { Icon } from '@/components/ui/Icon';
 import { useQueueStore } from '@/lib/store/queue-store';
 
 export default function OfflinePage() {
@@ -15,7 +16,7 @@ export default function OfflinePage() {
       <AppHeader />
       <main className="flex-1 max-w-lg w-full mx-auto px-4 py-12 flex flex-col items-center text-center gap-5">
         <div className="w-16 h-16 rounded-2xl bg-error-container text-on-error-container flex items-center justify-center">
-          <span className="material-symbols-outlined text-4xl">wifi_off</span>
+          <Icon name="wifi_off" className="w-10 h-10" />
         </div>
         <h1 className="text-2xl font-bold">You Are Currently Offline</h1>
         <p className="text-sm text-on-surface-variant">

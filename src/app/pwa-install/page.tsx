@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { Icon } from '@/components/ui/Icon';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -61,7 +62,7 @@ export default function PwaInstallPage() {
           {/* Android / Desktop Chrome */}
           <div className="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/40 flex flex-col gap-3">
             <div className="flex items-center gap-2 text-primary font-bold">
-              <span className="material-symbols-outlined">android</span>
+              <Icon name="android" className="w-5 h-5" />
               <span>Android & Desktop (Chrome / Edge)</span>
             </div>
             <p className="text-xs text-on-surface-variant leading-relaxed">
@@ -88,7 +89,7 @@ export default function PwaInstallPage() {
           {/* iOS Safari */}
           <div className="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/40 flex flex-col gap-3">
             <div className="flex items-center gap-2 text-secondary font-bold">
-              <span className="material-symbols-outlined">phone_iphone</span>
+              <Icon name="phone_iphone" className="w-5 h-5" />
               <span>iPhone & iPad (Safari)</span>
             </div>
             <ol className="text-xs text-on-surface-variant space-y-2 list-decimal list-inside">
