@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MediTurn — Your Time. Your Turn Is.
 
-## Getting Started
+**Intelligent Queue Management Platform** for Hospitals & Clinics, Banks & Financial Institutions, Government Offices, and Temples & Religious Organizations.
 
-First, run the development server:
+- **Live Web App & PWA:** https://mediturn-gcughgtj4-sourabhlagali.vercel.app
+- **GitHub Repository:** https://github.com/sourabhlagali/mediturn
+
+---
+
+## Key Features
+
+- **Customer Flow:** Discover organizations & branches (`/explore`), book digital tokens with duplicate-booking protection & emergency priority (`/book-token`), view QR pass (`/token-pass/[id]`), and track live queue position (`/queue-tracking`).
+- **Staff / Counter Workspace (`/staff/workspace`):** Role-guarded calling terminal supporting **Call Next**, **Start Serving**, **Recall Token**, **Skip Token**, **Complete Service**, **Walk-In Token**, and **Pause/Resume Counter**.
+- **Organization Admin (`/admin/dashboard`):** Live queue KPIs, Branch & Service creation, Counter status toggles, and privacy-first **Anonymous Crowd Intelligence (`SIMULATED DEMO FEED` — no facial recognition or biometrics)**.
+- **Platform Super-Admin (`/super-admin/dashboard`):** Organization registry, approval/suspension controls, and live audit log.
+- **Themes & Languages:** Light, Dark, and System themes + 7 languages (English, हिन्दी, ಕನ್ನಡ, தமிழ், తెలుగు, मराठी, বাংলা).
+- **Installable PWA + Native Ready:** Web App Manifest, Service Worker (`public/sw.js`), `/offline` fallback, and Capacitor `android/` + `ios/` native wrappers.
+- **Supabase PostgreSQL + RLS:** Schema in `supabase/migrations/001_initial_schema.sql` with server-side `/api/health`, `/api/tokens`, and `/api/queue` Route Handlers.
+
+---
+
+## Demo Accounts (Local Demo Mode)
+
+Open `/login` (password for all demo accounts: `demo1234`):
+
+| Role | Email | Portal |
+| --- | --- | --- |
+| **Customer** | `patient@demo.mediturn.app` | `/dashboard` |
+| **Staff** | `staff@demo.mediturn.app` | `/staff/workspace` |
+| **Org Admin** | `admin@demo.mediturn.app` | `/admin/dashboard` |
+| **Super Admin** | `superadmin@demo.mediturn.app` | `/super-admin/dashboard` |
+
+---
+
+## Tech Stack
+
+- **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Zustand, `next-themes`, `qrcode.react`
+- **Backend / Database:** Next.js Route Handlers, Supabase (`@supabase/ssr`, `@supabase/supabase-js`), PostgreSQL with Row Level Security
+- **Mobile / Native:** Installable PWA + Capacitor (`android/`, `ios/`)
+
+---
+
+## Run Locally
 
 ```bash
+npm install
+cp .env.local.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open http://localhost:3000.
