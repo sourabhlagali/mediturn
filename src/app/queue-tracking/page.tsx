@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { Icon } from '@/components/ui/Icon';
@@ -10,6 +11,7 @@ import { DEMO_BRANCHES, DEMO_ORGS, DEMO_SERVICES } from '@/lib/demo-data';
 export default function QueueTrackingPage() {
   const user = useAuthStore((s) => s.user);
   const { tokens, counters, cancelToken } = useQueueStore();
+  const [actionError, setActionError] = useState<string | null>(null);
   const customerId = user?.id || 'demo-customer-001';
 
   const myTokens = tokens.filter((t) => t.customer_id === customerId);
@@ -42,6 +44,12 @@ export default function QueueTrackingPage() {
             + Book Another Token
           </Link>
         </div>
+
+        {actionError && (
+          <div className="p-3.5 rounded-xl bg-error-container text-on-error-container text-xs font-semibold">
+            {actionError}
+          </div>
+        )}
 
         {/* Active Tokens */}
         {activeTokens.length === 0 ? (
@@ -161,10 +169,13 @@ export default function QueueTrackingPage() {
                     <button
                       type="button"
                       onClick={() => {
+                        setActionError(null);
                         try {
                           cancelToken(token.id);
-                        } catch {
-                          // Offline guard handled by AppHeader offline banner
+                        } catch (err) {
+                          setActionError(
+                            err instanceof Error ? err.message : 'Unable to cancel token.'
+                          );
                         }
                       }}
                       className="px-4 py-2 rounded-xl bg-error-container text-on-error-container text-xs font-semibold cursor-pointer"

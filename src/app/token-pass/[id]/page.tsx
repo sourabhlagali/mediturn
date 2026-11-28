@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { QRCodeSVG } from 'qrcode.react';
@@ -12,6 +12,7 @@ import { DEMO_BRANCHES, DEMO_ORGS, DEMO_SERVICES } from '@/lib/demo-data';
 function TokenPassContent() {
   const params = useParams<{ id: string }>();
   const { tokens, counters, cancelToken } = useQueueStore();
+  const [actionError, setActionError] = useState<string | null>(null);
   const token = tokens.find((t) => t.id === params.id);
 
   if (!token) {
@@ -142,6 +143,12 @@ function TokenPassContent() {
             </div>
           </div>
 
+          {actionError && (
+            <div className="w-full p-3 rounded-xl bg-error-container text-on-error-container text-xs font-semibold">
+              {actionError}
+            </div>
+          )}
+
           <div className="w-full flex flex-col sm:flex-row gap-2.5 pt-2">
             <Link
               href="/queue-tracking"
@@ -153,10 +160,13 @@ function TokenPassContent() {
               <button
                 type="button"
                 onClick={() => {
+                  setActionError(null);
                   try {
                     cancelToken(token.id);
-                  } catch {
-                    // Offline guard handled by AppHeader offline banner
+                  } catch (err) {
+                    setActionError(
+                      err instanceof Error ? err.message : 'Unable to cancel token.'
+                    );
                   }
                 }}
                 className="flex-1 py-3 rounded-xl bg-error-container text-on-error-container text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"

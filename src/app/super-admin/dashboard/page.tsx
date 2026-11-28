@@ -1,26 +1,17 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { RoleGuard } from '@/components/auth/RoleGuard';
-import { DEMO_ORGS, DEMO_ACCOUNTS } from '@/lib/demo-data';
+import { DEMO_ACCOUNTS } from '@/lib/demo-data';
 import { useQueueStore } from '@/lib/store/queue-store';
 import { useAuthStore } from '@/lib/store/auth-store';
+import { useOrgStore } from '@/lib/store/org-store';
 
 function SuperAdminDashboardContent() {
   const user = useAuthStore((s) => s.user);
   const tokens = useQueueStore((s) => s.tokens);
-  const [orgStatuses, setOrgStatuses] = useState<Record<string, string>>(() =>
-    Object.fromEntries(DEMO_ORGS.map((o) => [o.id, o.status]))
-  );
-
-  const toggleStatus = (id: string) => {
-    setOrgStatuses((prev) => ({
-      ...prev,
-      [id]: prev[id] === 'approved' ? 'suspended' : 'approved',
-    }));
-  };
+  const { organizations, auditLogs, toggleOrgStatus } = useOrgStore();
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface">
@@ -55,7 +46,7 @@ function SuperAdminDashboardContent() {
               Organizations
             </div>
             <div className="text-3xl font-extrabold text-primary mt-1">
-              {DEMO_ORGS.length}
+              {organizations.length}
             </div>
           </div>
           <div className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/40">
@@ -85,15 +76,14 @@ function SuperAdminDashboardContent() {
           </div>
         </div>
 
-        {/* Organization Approval & Management */}
-        <section className="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/40 flex flex-col gap-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-on-surface-variant">
-            Organization Registry & Approvals
-          </h2>
-          <div className="flex flex-col gap-3">
-            {DEMO_ORGS.map((org) => {
-              const status = orgStatuses[org.id] || org.status;
-              return (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Organization Approval & Management */}
+          <section className="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/40 flex flex-col gap-4">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-on-surface-variant">
+              Organization Registry & Approvals
+            </h2>
+            <div className="flex flex-col gap-3">
+              {organizations.map((org) => (
                 <div
                   key={org.id}
                   className="p-4 rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -108,26 +98,46 @@ function SuperAdminDashboardContent() {
                   <div className="flex items-center gap-2">
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${
-                        status === 'approved'
+                        org.status === 'approved'
                           ? 'bg-tertiary-fixed text-on-tertiary-fixed'
                           : 'bg-error-container text-on-error-container'
                       }`}
                     >
-                      {status}
+                      {org.status}
                     </span>
                     <button
                       type="button"
-                      onClick={() => toggleStatus(org.id)}
+                      onClick={() => toggleOrgStatus(org.id)}
                       className="px-3 py-1.5 rounded-lg bg-surface-container text-xs font-semibold text-primary cursor-pointer"
                     >
-                      {status === 'approved' ? 'Suspend' : 'Approve'}
+                      {org.status === 'approved' ? 'Suspend' : 'Approve'}
                     </button>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+
+          {/* Audit Logs */}
+          <section className="lg:col-span-5 bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/40 flex flex-col gap-4">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-on-surface-variant">
+              Platform Audit Log ({auditLogs.length})
+            </h2>
+            <div className="flex flex-col gap-2 max-h-80 overflow-y-auto">
+              {auditLogs.map((log) => (
+                <div
+                  key={log.id}
+                  className="p-3 rounded-xl bg-surface-container-low text-xs"
+                >
+                  <div className="font-bold text-primary">{log.action}</div>
+                  <div className="text-on-surface-variant mt-0.5">
+                    {log.actor} → {log.target}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
       </main>
     </div>
   );
