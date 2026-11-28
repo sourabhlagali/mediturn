@@ -173,25 +173,39 @@ ALTER TABLE public.queue_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
 
--- Basic RLS Policies
+-- Grants for Supabase roles
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT SELECT ON public.organizations, public.branches, public.services, public.counters TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.profiles, public.tokens, public.queue_events, public.notifications TO authenticated;
+
+-- Basic RLS Policies (idempotent)
+DROP POLICY IF EXISTS "Users can view own profile" ON public.profiles;
 CREATE POLICY "Users can view own profile"
   ON public.profiles FOR SELECT USING (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Users can update own profile preferences" ON public.profiles;
 CREATE POLICY "Users can update own profile preferences"
   ON public.profiles FOR UPDATE USING (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Public can view approved organizations" ON public.organizations;
 CREATE POLICY "Public can view approved organizations"
   ON public.organizations FOR SELECT USING (status = 'approved');
 
+DROP POLICY IF EXISTS "Public can view active branches" ON public.branches;
 CREATE POLICY "Public can view active branches"
   ON public.branches FOR SELECT USING (is_active = true);
 
+DROP POLICY IF EXISTS "Public can view active services" ON public.services;
 CREATE POLICY "Public can view active services"
   ON public.services FOR SELECT USING (is_active = true);
 
+DROP POLICY IF EXISTS "Customers can view own tokens" ON public.tokens;
 CREATE POLICY "Customers can view own tokens"
   ON public.tokens FOR SELECT USING (auth.uid() = customer_id);
 
+DROP POLICY IF EXISTS "Org staff can view branch tokens" ON public.tokens;
 CREATE POLICY "Org staff can view branch tokens"
   ON public.tokens FOR SELECT USING (
     EXISTS (
