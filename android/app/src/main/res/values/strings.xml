@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MediTurn</string>
+    <string name="title_activity_main">MediTurn</string>
+    <string name="package_name">app.mediturn.queue</string>
+    <string name="custom_url_scheme">app.mediturn.queue</string>
+</resources>
